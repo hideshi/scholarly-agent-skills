@@ -1,6 +1,6 @@
 ---
 name: paper-writing-onboarding
-version: 1.1.1
+version: 1.2.0
 description: 学術論文を初めて書く時・新しい研究プロジェクトの開始時に、リポジトリ構造の理解・初期セットアップ・フェーズ別執筆ワークフローの全体像に加え、引用作法・研究倫理など学術コミュニティの基本作法を案内するオンボーディングスキル
 ---
 
@@ -56,6 +56,7 @@ docs/
 ### Phase 4: 本文執筆（反論駆動）
 → [`counter-argument-tdd`](../counter-argument-tdd/SKILL.md) に従い、各節の執筆前に想定反論を `docs/design/test-cases.md` に列挙してから本文を書く。
 → 一次データを使う場合は [`primary-data-integration`](../primary-data-integration/SKILL.md) で PII マスキングとインベントリ化を先に行う。
+→ **章着手時の SoT 同期チェック（v1.2.0）**: 各章の着手前に、`paper-outline.md` の該当節とその「入力」SoT 群（`domain-concepts.md`・`literature-gap-report.md` 等）の最終更新を照合する。健全条件は「アウトラインの最終改訂日 ≥ 依存 SoT の最終更新日」。満たさない場合は章ではなくアウトラインを先に更新する（SoT-first。章をアウトラインに合わせてごまかさない）。章は概念を再定義せず `domain-concepts.md` を参照する。SoT の陳腐化が章へ連鎖的に伝播するのを防ぐための手順である。
 
 ### Phase 5: 検証・校閲
 → [`claim-evidence-gate`](../claim-evidence-gate/SKILL.md) で全主張のエビデンス強度を監査し、[`citation-traceability-audit`](../citation-traceability-audit/SKILL.md) で引用の1対1対応を確認する。

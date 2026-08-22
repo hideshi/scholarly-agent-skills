@@ -1,7 +1,7 @@
 ---
 name: session-research-handoff
-version: 2.6.0
-description: Use when ending a session or resuming long-term writing to summarize and restore research context, open questions, active thought state, and pending tasks. Supports multi-paper repositories with context-aware routing. v2.6.0 adds the artifact index (INDEX.md) update responsibility.
+version: 2.7.0
+description: Use when ending a session or resuming long-term writing to summarize and restore research context, open questions, active thought state, and pending tasks. Supports multi-paper repositories with context-aware routing. v2.6.0 adds the artifact index (INDEX.md) update responsibility. v2.7.0 adds the friction log check (friction-driven-skill-improvement integration) at handoff generation.
 ---
 
 # Research Session Handoff Skill
@@ -89,6 +89,8 @@ Before writing `Agent:` / `Model:` lines in a **commit message**, or before logg
 > **Typical failure (Phase 3)**: Under multi-model use, an agent copies the previous row (e.g., Kimi K3) while the actual session ran on Composer. This checklist prevents that "ungrounded recording subject" failure mode.
 
 ### Step 3: Generate Handoff Report
+
+> **Friction log check (v2.7.0)**: before generating the handoff, check whether the friction log of [`friction-driven-skill-improvement`](../friction-driven-skill-improvement/SKILL.md) exists and how many entries it has for the current session. If missing or zero, run that skill's Step 2 retroactive reconstruction first.
 
 #### Paper-Specific Handoff Template (`docs/<paper-id>/session-handoff.md`)
 

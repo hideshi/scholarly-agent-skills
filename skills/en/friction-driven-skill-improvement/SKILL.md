@@ -1,6 +1,6 @@
 ---
 name: friction-driven-skill-improvement
-version: 1.0.0
+version: 1.1.0
 description: Captures friction signals during writing sessions (corrections, re-explanations, skill mismatches, manual workarounds, automation opportunities) as one-line log entries, and drafts skill improvement proposals at session end. Use when friction is detected during a session, at session end, or when the user asks for improvement proposals.
 ---
 
@@ -50,6 +50,7 @@ On detecting a friction signal, append one line to the friction log immediately.
 ```
 
 ### Step 2: Batch Analysis at Session End
+0. **Retroactive reconstruction (v1.1.0)**: if the friction log does not exist or has zero entries for the session, reconstruct friction signals by reviewing the conversation history and append them (mark timestamps as approximate and note the reconstruction in the log header). Uncaptured friction is lost when the session ends — do not skip this step.
 1. Read the session's friction log entries and extract recurring patterns per skill or phase
 2. Distinguish one-off events from recurring ones
 3. Include high-severity one-off events as proposal candidates

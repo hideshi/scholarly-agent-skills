@@ -1,6 +1,6 @@
 ---
 name: pdf-paper-ingestion
-version: 1.4.0
+version: 1.5.0
 description: Use when ingesting downloaded PDF papers to extract text outline structure and extract embedded images (JPEG/PNG) into Markdown (Note: scanned image PDFs require external OCR)
 ---
 
@@ -18,7 +18,7 @@ Convert digital PDF paper files into structured Markdown while natively extracti
 > 1. **Scanned PDFs (image-only)**: No embedded text → empty body; OCR required.
 > 2. **CJK CIDFont PDFs**: Garbled or empty text extraction.
 > 3. **Encrypted / password-protected PDFs**: Rejected with an error.
-> 4. **Publisher bot challenges (reCAPTCHA / Cloudflare Turnstile, etc.)**: `download_literature_pdf.py` **stops immediately and hands off to the user** when it detects a challenge page (Step 1b). Do not attempt browser automation to bypass.
+> 4. **Publisher bot challenges (reCAPTCHA / Cloudflare Turnstile, etc.)**: `download_literature_pdf.py` **stops immediately and hands off to the user** when it detects a challenge page (Step 1b). Do not attempt to auto-solve challenges ("bypass"). For ordinary navigation via user-attended browser operation, see Step 1b Stage 2.
 > 5. **Publisher paywalls (Wiley, MISQ, etc., without bot interstitial)**: May fail with HTTP 403 → human handoff or `manual-stub` with page-verified excerpts.
 > 6. **Books & theses**: No automatic download → `manual-stub` with page excerpts.
 > 7. **Institutional repositories** (Bristol, UvA Pure, etc.): Non-standard URLs often missing from APIs → fallback URL list is a future extension.
@@ -53,7 +53,22 @@ python3 scripts/download_literature_pdf.py \
 
 ### Step 1b: Human PDF handoff (bot challenge detected)
 
-When `download_literature_pdf.py` returns `bot-challenge (reCAPTCHA/Cloudflare): human handoff required`, **stop automated fetch and ask the user**. Do not retry with browser MCP, curl loops, or unofficial mirrors.
+When `download_literature_pdf.py` returns `bot-challenge (reCAPTCHA/Cloudflare): human handoff required`, hand off in the following stages. No curl retry loops, unofficial mirrors, or automated challenge solving at any stage.
+
+**Stage 2: User-attended browser operation (v1.5.0)**
+
+If the user is present, the agent may operate **the user's own browser** via a browser MCP (e.g., chrome-devtools) to fetch the PDF. Conditions:
+
+- (a) The user is present and approves the operation
+- (b) Stop immediately and go to Stage 3 if a CAPTCHA / reCAPTCHA challenge appears (no automated solving)
+- (c) Operating routine dialogs (cookie consent, etc.) is allowed
+- (d) Save to `_downloads/{slug}.pdf` and re-verify with `check_literature_grounding.py`
+
+**Example**: Floridi (2026) — Springer bot protection returned HTML to curl (2026-08-22). Fetched via chrome-devtools MCP with the user present (cookie consent dismissal + download link click).
+
+**Stage 3: Fully manual fetch by the author**
+
+If Stage 2 is unavailable (user absent, challenge shown), ask the user:
 
 **User request template**:
 

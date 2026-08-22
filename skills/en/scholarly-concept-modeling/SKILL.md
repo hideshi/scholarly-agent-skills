@@ -1,6 +1,6 @@
 ---
 name: scholarly-concept-modeling
-version: 1.1.0
+version: 1.2.0
 description: Use during paper design or novel concept definition to build a domain model dictionary (DDD Ubiquitous Language) and prevent terminological confusion
 ---
 
@@ -27,6 +27,16 @@ Extract core domain terms into `docs/design/domain-concepts.md`:
 - **Contrast with Prior Literature**: Diverges from Smith (2018), who defines agency purely as a structural effect.
 - **Contrast with Prior Empirical Claims**: When peer-reviewed disagreement exists not over the definition but over an empirical proposition involving the concept (e.g., "X promotes Y"), record the camps and representative papers (e.g., proponent camp Smith 2018 vs. opponent camp Jones 2020). Keep consistent with the Contestation Status column of `literature-matrix.md`.
 ```
+
+### Step 1.2: Practice-Check for Modal Claims (v1.2.0)
+
+If a draft definition contains strong modal claims ("impossible", "must", "only", "always"), perform the following before fixing it as SoT:
+
+1. **Flag**: enumerate the modal claims.
+2. **Check with the author**: ask one question per claim — "Does your practical experience contain a counterexample to this claim?"
+3. **Record relaxations**: if a claim is relaxed, record both the original and the relaxed form (to preserve the theoretical trajectory).
+
+Agents tend to generate strong modal claims from theoretical coherence, but the author's practical knowledge may supply counterexamples (e.g., "map design cannot be externalized" → relaxed to "provision is externalizable, internalization is not" based on practice knowledge of borrowing established methodologies).
 
 ### Step 1.5: Idea Explosion Capture
 If the user mentions tangential ideas, hypotheses, or inspirations during concept definition dialogue, the agent must not discard them. Instead, append them to the end of `docs/<paper-id>/design/domain-concepts.md` (or `docs/design/domain-concepts.md`) in the following format:

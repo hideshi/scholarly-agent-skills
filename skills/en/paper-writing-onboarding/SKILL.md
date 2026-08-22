@@ -1,6 +1,6 @@
 ---
 name: paper-writing-onboarding
-version: 1.1.1
+version: 1.2.0
 description: Use when writing an academic paper for the first time or starting a new research project, to get guided through repository structure, initial setup, the phase-based writing workflow, and core scholarly conventions such as citation practice and research ethics
 ---
 
@@ -56,6 +56,7 @@ Each phase hands off to a dedicated skill. Following this order avoids the singl
 ### Phase 4: Draft the Manuscript (Objection-Driven)
 → Follow [`counter-argument-tdd`](../counter-argument-tdd/SKILL.md): enumerate anticipated objections in `docs/design/test-cases.md` before writing each section.
 → When using primary data, run [`primary-data-integration`](../primary-data-integration/SKILL.md) first (PII masking and inventory).
+→ **SoT sync check at chapter start (v1.2.0)**: before drafting each chapter, reconcile the relevant section of `paper-outline.md` against the latest state of its input SoTs (`domain-concepts.md`, `literature-gap-report.md`, etc.). Health condition: the outline's last revision date ≥ the last update of its dependent SoTs. If unmet, update the outline first (SoT-first — never fudge a chapter to fit a stale outline). Chapters must reference `domain-concepts.md` rather than redefining concepts. This prevents stale SoTs from cascading into chapter drift.
 
 ### Phase 5: Verification & Revision
 → Audit every claim with [`claim-evidence-gate`](../claim-evidence-gate/SKILL.md), then verify 1-to-1 citation correspondence with [`citation-traceability-audit`](../citation-traceability-audit/SKILL.md).

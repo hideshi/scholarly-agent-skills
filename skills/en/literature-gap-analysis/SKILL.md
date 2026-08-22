@@ -1,6 +1,6 @@
 ---
 name: literature-gap-analysis
-version: 1.0.1
+version: 1.1.0
 description: Use during literature review or introduction drafting to extract gaps between current literature (AS-IS) and proposed contribution (TO-BE)
 ---
 
@@ -30,8 +30,16 @@ Create a structured comparison matrix highlighting the specific gaps this paper 
 | Scope / Conclusion | Domain-specific validity only | Cross-domain applicability demonstrated | Scope extension & theoretical revision |
 ```
 
+### Step 2.5: Evidence Standard for Closest-Neighbor Difference Records (v1.1.0)
+
+When recording differences from literature rated "highest (closest neighbor)":
+
+1. **Section-level trace for negative differences**: every negative difference claim ("X lacks ...", "... not presented") must cite the sections, tables, or figures checked (e.g., "no MHC connection → corrected after finding tracking/tracing cited in §3"). Negative claims without traces are provisional.
+2. **Record convergence points too**: note where the prior work contains concepts isomorphic to your own, not only differences — convergences become reinforcement material via citation.
+3. **Pre-propagation gate**: before copying difference records into SoT artifacts (abstract, paper outline), re-verify against the full text once.
+
 ### Step 3: Generate Contribution Statement
-Based on the extracted gaps, compose a positioning statement for the Introduction: "While prior work has focused on X using method Y, this paper employs Z to reveal W, thereby addressing the gap of..." If the novelty is a genealogical connection and T3 in [`diachronic-claim-typing`](../diachronic-claim-typing/SKILL.md) has not passed, downgrade it to juxtaposition/comparison.
+Based on the extracted gaps, compose a positioning statement for the Introduction: "While prior work has focused on X using method Y, this paper employs Z to reveal W, thereby addressing the gap of..." If the novelty is a genealogical connection and T3 in [`diachronic-claim-typing`](../diachronic-claim-typing/SKILL.md) has not passed, downgrade it to juxtaposition/comparison. Negative novelty claims ("no prior work ...") based only on title searches must be marked "provisional" and confirmed via citation-network search and full-text reading of closest neighbors before being finalized (v1.1.0).
 
 ## Outputs
 - `docs/literature/literature-gap-report.md` (Literature Gap Report)

@@ -1,6 +1,6 @@
 ---
 name: pdf-paper-ingestion
-version: 1.4.0
+version: 1.5.0
 description: PDF論文をダウンロードした時やテキスト分析時に、見出し構造抽出・埋め込み画像 (JPEG/PNG) の切り出し保存・Markdown埋め込みを行うスキル (※スキャンPDFは非対応・OCR推奨)
 ---
 
@@ -18,7 +18,7 @@ description: PDF論文をダウンロードした時やテキスト分析時に�
 > 1. **スキャンPDF (画像のみ)**: 埋め込みテキストを含まないスキャンPDFは空テキスト（注記のみ）が出力されます。OCR処理が必要です。
 > 2. **CJK (日本語・中国語・韓国語) CIDFont PDF**: 固有エンコーディングによりテキストが空または文字化けする場合があります。
 > 3. **暗号化・パスワード保護PDF**: 読み込み不可のためエラー終了します。
-> 4. **出版社 bot 対策（reCAPTCHA / Cloudflare Turnstile 等）**: `download_literature_pdf.py` は 403 や HTML チャレンジページを検出したら**即停止し人間へ移譲**する（Step 1b）。ブラウザ自動化での突破は試みない。
+> 4. **出版社 bot 対策（reCAPTCHA / Cloudflare Turnstile 等）**: `download_literature_pdf.py` は 403 や HTML チャレンジページを検出したら**即停止し人間へ移譲**する（Step 1b）。CAPTCHA 等のチャレンジの自動解決（突破）は試みない。ユーザー同席下のブラウザ操作による通常遷移は Step 1b 段階2を参照。
 > 5. **出版社 paywall（Wiley / MISQ 等、bot 対策なし）**: 403 等で失敗しうる → 人間移譲または `manual-stub` + ページ引用。
 > 6. **書籍・学位論文**: 自動 DL 不可 → `manual-stub` + ページ excerpt。
 > 7. **機関リポジトリ**: Bristol / UvA 等の非標準 URL は API 解決外 → フォールバック URL リスト拡張が今後課題。
@@ -54,7 +54,22 @@ python3 scripts/download_literature_pdf.py \
 
 ### Step 1b: 人間への PDF 取得移譲（bot 対策検出時）
 
-`download_literature_pdf.py` が `bot-challenge (reCAPTCHA/Cloudflare): human handoff required` を返したら、**エージェントは取得を諦め、著者に依頼する**。ブラウザ MCP・curl リトライ・非公式ミラー探索は行わない。
+`download_literature_pdf.py` が `bot-challenge (reCAPTCHA/Cloudflare): human handoff required` を返したら、以下の段階で移譲する。curl リトライ・非公式ミラー探索・CAPTCHA 等のチャレンジ自動解決はいずれの段階でも行わない。
+
+**段階2: ユーザー同席下のブラウザ操作（v1.5.0）**
+
+ユーザーが同席している場合、エージェントがブラウザ MCP（chrome-devtools 等）で**ユーザーのブラウザ**を操作して取得を試みてよい。条件:
+
+- (a) ユーザーが同席し、操作を承認している
+- (b) CAPTCHA・reCAPTCHA 等のチャレンジが表示されたら即停止し段階3へ（自動解決禁止）
+- (c) cookie 同意等の定型ダイアログの操作は可
+- (d) 取得後は `_downloads/{slug}.pdf` に配置し `check_literature_grounding.py` で再照合
+
+**存在例**: Floridi (2026) — Springer のボット保護で curl が HTML 返却（2026-08-22）。ユーザー同席のもと chrome-devtools MCP で cookie 同意解除・DL リンク操作により取得。
+
+**段階3: 著者による全手動取得**
+
+段階2が使えない場合（ユーザー非同席・チャレンジ表示）は、著者に依頼する。
 
 **著者への依頼文（テンプレート）**:
 

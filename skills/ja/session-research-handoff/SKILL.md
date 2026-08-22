@@ -1,7 +1,7 @@
 ---
 name: session-research-handoff
-version: 2.6.0
-description: 作業セッションの終了時・長期執筆の再開時に、研究文脈・未解決課題・確認待ち文献・思考途中状態を引き継ぎロードするスキル。複数論文リポジトリにおける論文固有/横断の文脈書き分けに対応。v2.6.0 で成果物索引（INDEX.md）更新責務を追加。
+version: 2.7.0
+description: 作業セッションの終了時・長期執筆の再開時に、研究文脈・未解決課題・確認待ち文献・思考途中状態を引き継ぎロードするスキル。複数論文リポジトリにおける論文固有/横断の文脈書き分けに対応。v2.6.0 で成果物索引（INDEX.md）更新責務を追加。v2.7.0 でハンドオフ生成時の摩擦ログ確認（friction-driven-skill-improvement 連携）を追加。
 ---
 
 # 長期研究・セッション引継ぎスキル (Session Research Handoff)
@@ -89,6 +89,8 @@ Model: Cursor / Composer / 2.5
 > **典型失敗例（Phase 3）**: マルチモデル運用下で、エージェントが直前行（例: Kimi K3）を流用し、実際は Composer で執筆していた事実を記録できない。本チェックリストはこの「記録主体の未接地」を防ぐ。
 
 ### Step 3: 現在状態の記録 (Handoff Report 生成)
+
+> **摩擦ログ確認（v2.7.0）**: ハンドオフ生成に先立ち、[`friction-driven-skill-improvement`](../friction-driven-skill-improvement/SKILL.md) の摩擦ログの有無と当該セッションの捕捉行数を確認する。未作成・0件の場合は同スキル Step 2 の事後再構築手順を先に実行する。
 
 #### 論文固有 Handoff テンプレート (`docs/<paper-id>/session-handoff.md`)
 

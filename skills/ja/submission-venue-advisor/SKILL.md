@@ -127,10 +127,11 @@ description: 論文の初稿完成時・プレプリント公開時に、研究�
 | 4 | 標題（Title） | 必須 | 本文言語の主標題。副題を同じ欄に連結するかはリポジトリ次第。分離できる UI なら主標題のみ |
 | 5 | 追加標題（Additional titles: subtitle / translated title / alternative title） | 推奨 | 副題は subtitle。対訳標題は translated title（言語タグ付き）。SoT に対訳が無ければ `空欄` |
 | 6 | 公開日（Publication date） | 必須 | 初めて公衆に出した日。今日が初公開なら当日。既に他サーバーで出していればその日。未来日やドラフト作成日で代用しない |
-| 7 | 作成者（Creators） | 必須 | 引用に出る著者。姓名は姓と名を分ける。所属は SoT どおり（「なし」は空でよい）。ORCID は提供時のみ。役割は通常 Author |
+| 7 | 作成者（Creators） | 必須 | 引用に出る著者。姓名は姓と名を分ける。所属は SoT どおり（「なし」は空でよい）。ORCID は提供時のみ。役割は空欄（任意。作成者＝引用著者なので Author という選択肢はない。Editor 等は寄与者側） |
 | 8 | 記述 / 要旨（Description: abstract） | 推奨 | outline または原稿の要旨をそのまま。HTML 可の UI でも太字・リンクの装飾は足さない。対訳要旨は追加記述にする |
 | 9 | 追加記述（Additional descriptions: notes / methods / technical info） | 任意 | 版注・既刊との関係・データ欠落の注記など、要旨に入れない補足。無ければ `空欄` |
 | 10 | ライセンス（Licenses and rights） | 必須 | SoT のライセンス。未指定なら CC BY 4.0 を提案し `要確認`。メタデータ自体のライセンス（Zenodo は CC0）と混同しない |
+| 10b | 著作権表示（Copyright） | 推奨 | 現行 Zenodo（InvenioRDM）ではライセンスと別の自由記述欄。形式は `© {公開年} {作成者の表示名}`。権利者は作成者と一致させる。空欄可。寄与者の RightsHolder は通常不要 |
 | 11 | 寄与者（Contributors） | 任意 | 引用著者にしない編集者・資金管理者など。該当者だけ。作成者と重複させない |
 | 12 | キーワード / 件名（Keywords and subjects） | 推奨 | outline のキーワードを優先。統制語彙（EuroSciVoc, MeSH, GEMET 等）に合う語だけ追加し、無理に当てない |
 | 13 | 言語（Language） | 推奨 | 本文の言語（ISO 639）。日英併記でも本文言語を 1 つ選ぶ。対訳は追加標題・追加記述側 |

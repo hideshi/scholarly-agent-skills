@@ -127,10 +127,11 @@ Source: Zenodo Describe records and Create new upload ([describe-records](https:
 | 4 | Title | required | Main title in the manuscript language. Whether the subtitle shares this field depends on the UI; if additional titles exist, keep this field as the main title only |
 | 5 | Additional titles (subtitle / translated title / alternative title) | recommended | Subtitle → subtitle. Parallel-language title → translated title with a language tag. `blank` if SoT has no translation |
 | 6 | Publication date | required | First date the work was made public. Today if this is the first release. If already public elsewhere, that earlier date. Do not use a future date or the draft-creation date |
-| 7 | Creators | required | Authors who appear in the citation. Split family / given names. Affiliation as in SoT (empty is valid when there is none). ORCID only if provided. Role is usually Author |
+| 7 | Creators | required | Authors who appear in the citation. Split family / given names. Affiliation as in SoT (empty is valid when there is none). ORCID only if provided. Leave role blank (optional; creators already are the citing authors. There is no Author option. Editor etc. belong on contributors) |
 | 8 | Description (abstract) | recommended | Abstract from the outline or manuscript, verbatim. Do not add bold or links even if the UI allows HTML. A translated abstract is an additional description |
 | 9 | Additional descriptions (notes / methods / technical info) | optional | Version notes, relation to prior work, missing-data caveats — not the abstract. `blank` if none |
 | 10 | Licenses and rights | required | License from SoT. If unset, propose CC BY 4.0 as `needs-author`. Do not confuse this with the metadata license (Zenodo metadata is CC0) |
+| 10b | Copyright | recommended | Current Zenodo (InvenioRDM) has a free-text field separate from the license. Form: `© {publication year} {creator display name}`. Rights holder matches the creator. May be left blank. Do not add a RightsHolder contributor just for this |
 | 11 | Contributors | optional | Editors, funders, etc. who must not appear as citing authors. Do not duplicate creators |
 | 12 | Keywords and subjects | recommended | Prefer outline keywords. Add controlled terms (EuroSciVoc, MeSH, GEMET, etc.) only when they fit; do not force a match |
 | 13 | Language | recommended | Manuscript language (ISO 639). Bilingual files still pick one body language; translations go in additional titles / descriptions |

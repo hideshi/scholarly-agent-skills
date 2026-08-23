@@ -27,7 +27,7 @@
 | [`reviewer-readability-check`](reviewer-readability-check/SKILL.md) | Readability Gate / Lint | 本文から内部記号・時刻・バージョン露出を検出し、査読者が読める語彙レベルかを分類・記録する |
 | [`terminology-consistency`](terminology-consistency/SKILL.md) | Terminology Lint / Ubiquitous Language | 用語の表記揺れと未 gloss 英語を機械検査し、意味的な揺れを LLM レビューで発見して variants.yml に蓄積する |
 | [`sensitive-expression-guard`](sensitive-expression-guard/SKILL.md) | Sensitivity Gate / Adversarial Reader | 絶対量詞・欠陥モデル語彙・著者誤認の共起リスク・アブストラクト語彙ポリシーを機械検査し、敵対的読者シミュレーションで意味的短絡を発見して sensitive-expressions.yml に蓄積する（自己言及 DSR で特に重要） |
-| [`submission-venue-advisor`](submission-venue-advisor/SKILL.md) | Deployment / Release | 分野・言語・目的に応じた最適な提出先（プレプリントサーバー等）の選定と投稿手順を案内する |
+| [`submission-venue-advisor`](submission-venue-advisor/SKILL.md) | Deployment / Release | 分野・言語・目的に応じた提出先の選定と、公開フォーム用メタデータのフィールド単位草案 |
 | [`design-science-research`](design-science-research/SKILL.md) | DSR / Process Evidence | DSR 論文の構造化・存在例/因果実証の区別・プロセスエビデンス管理を支援する |
 | [`friction-driven-skill-improvement`](friction-driven-skill-improvement/SKILL.md) | Telemetry / Retrospective | 執筆セッション中の摩擦信号を1行ログに捕捉し、セッション終了時にスキル改善提案として起票する |
 | [`prose-style-guide`](prose-style-guide/SKILL.md) | Style Guide / Writing Rules | 章の執筆開始前・執筆中に、査読者・一般読者が読みやすい学術文体を自律的に維持するための心得スキル |
@@ -100,5 +100,5 @@ graph TD
 - 🔴 `reviewer-readability-check` — 査読者可読性のゲートスキル（章完成時・原稿ビルド時に強制発動）
 - 🔴 `terminology-consistency` — 用語一貫性のゲートスキル（章完成時・原稿ビルド時に機械層が強制発動、意味的揺れは LLM レビューで発見・蓄積）
 - 🔴 `sensitive-expression-guard` — センシティブ表現のゲートスキル（章完成時・原稿ビルド時に機械層が強制発動、banned 再出現は FAIL。敵対的読者レビューと yml 蓄積で運用）
-- 🔵 `submission-venue-advisor` — 提出・公開の終端スキル（全検証通過後に発動）
+- 🔵 `submission-venue-advisor` — 提出・公開の終端スキル（全検証通過後に発動。公開メタデータはフィールド単位で草案）
 

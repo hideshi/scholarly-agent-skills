@@ -64,7 +64,7 @@ Each phase hands off to a dedicated skill. Following this order avoids the singl
 → Audit every claim with [`claim-evidence-gate`](../claim-evidence-gate/SKILL.md), then verify 1-to-1 citation correspondence with [`citation-traceability-audit`](../citation-traceability-audit/SKILL.md).
 
 ### Phase 6: Submission & Publication
-→ Use [`submission-venue-advisor`](../submission-venue-advisor/SKILL.md) to select the optimal venue for your field and language, then follow its submission procedure.
+→ Use [`submission-venue-advisor`](../submission-venue-advisor/SKILL.md) to select the venue for your field and language, draft field-level deposit metadata, then follow its submission procedure.
 
 ## Common Beginner Failures and Countermeasures
 

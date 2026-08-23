@@ -43,6 +43,41 @@ body {
     padding: 20px;
 }
 
+.paper-title-block {
+    text-align: center;
+    margin: 20pt 0 16pt;
+    padding-bottom: 12pt;
+    border-bottom: 2px solid #333;
+}
+
+.paper-title-block h1 {
+    font-size: 18pt;
+    text-align: center;
+    margin: 0 0 8pt;
+    padding: 0;
+    border-bottom: none;
+    font-weight: bold;
+}
+
+.paper-subtitle {
+    font-size: 13pt;
+    font-weight: normal;
+    margin: 0 0 14pt;
+}
+
+.paper-title-en {
+    font-size: 11pt;
+    font-style: italic;
+    margin: 0;
+}
+
+.paper-subtitle-en {
+    font-size: 10pt;
+    font-style: italic;
+    color: #444;
+    margin: 4pt 0 0;
+}
+
 h1 {
     font-size: 18pt;
     text-align: center;
@@ -116,11 +151,14 @@ code {
     font-size: 9.5pt;
 }
 
-img.mermaid-figure {
+img {
     display: block;
     max-width: 100%;
     height: auto;
     margin: 16pt auto;
+}
+
+img.mermaid-figure {
     border: 1px solid #ddd;
 }
 

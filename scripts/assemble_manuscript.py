@@ -16,6 +16,7 @@ docs/ directory key, not as the deliverable basename.
 from __future__ import annotations
 
 import argparse
+import html
 import os
 import re
 import subprocess
@@ -44,16 +45,42 @@ def extract_abstract(outline_text: str) -> str:
     return match.group(1).strip()
 
 
-def extract_titles(outline_text: str) -> tuple[str, str, str]:
-    """Return (ja_short_for_h1, ja_full_for_filename, en_title)."""
+def extract_titles(outline_text: str) -> tuple[str, str]:
+    """Return (ja_full_title, en_title). Filename uses the full Japanese title."""
     ja_match = re.search(r"\*\*論文仮題（和文）\*\*:\s*(.+)", outline_text)
     en_match = re.search(r"\*\*論文仮題（英文）\*\*:\s*(.+)", outline_text)
     if not ja_match or not en_match:
         raise ValueError("Title lines not found in paper-outline.md")
-    ja_full = ja_match.group(1).strip()
-    # Short title for H1: part before full-width colon subtitle
-    ja_short = ja_full.split("：")[0].strip()
-    return ja_short, ja_full, en_match.group(1).strip()
+    return ja_match.group(1).strip(), en_match.group(1).strip()
+
+
+def split_title(full: str) -> tuple[str, str | None]:
+    """Split ``主題：副題`` or ``Main: Subtitle`` into (main, subtitle)."""
+    full = full.strip()
+    for sep in ("：", ": "):
+        if sep in full:
+            main, sub = full.split(sep, 1)
+            main, sub = main.strip(), sub.strip()
+            if main and sub:
+                return main, sub
+    return full, None
+
+
+def format_title_block(ja_full: str, en_full: str) -> str:
+    """Centered title block: JA title/subtitle, then EN title/subtitle."""
+    ja_main, ja_sub = split_title(ja_full)
+    en_main, en_sub = split_title(en_full)
+    lines = [
+        '<div class="paper-title-block">',
+        f"<h1>{html.escape(ja_main)}</h1>",
+    ]
+    if ja_sub:
+        lines.append(f'<p class="paper-subtitle">{html.escape(ja_sub)}</p>')
+    lines.append(f'<p class="paper-title-en">{html.escape(en_main)}</p>')
+    if en_sub:
+        lines.append(f'<p class="paper-subtitle-en">{html.escape(en_sub)}</p>')
+    lines.append("</div>")
+    return "\n".join(lines)
 
 
 _BIBLIO_FIELDS = (
@@ -187,14 +214,12 @@ def assemble(paper_id: str, repo_root: Path) -> tuple[str, str]:
     if not outline_path.is_file():
         outline_path = base / "design" / "paper-outline.md"
     outline = outline_path.read_text(encoding="utf-8")
-    ja_title, ja_full, en_title = extract_titles(outline)
+    ja_full, en_title = extract_titles(outline)
     abstract = extract_abstract(outline)
     biblio = extract_biblio_lines(outline)
 
     parts: list[str] = [
-        f"# {ja_title}",
-        "",
-        f"> **{en_title}**",
+        format_title_block(ja_full, en_title),
         "",
     ]
     if biblio:

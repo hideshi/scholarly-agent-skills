@@ -11,7 +11,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from assemble_manuscript import (  # noqa: E402
     extract_biblio_lines,
     extract_titles,
+    format_title_block,
     rewrite_chapter_image_paths,
+    split_title,
     title_to_filename,
 )
 
@@ -30,16 +32,26 @@ class TestAssembleManuscriptNaming(unittest.TestCase):
             "A：B／C＼D＊E？F＂G＜H＞I｜J.md",
         )
 
-    def test_extract_titles_keeps_full_for_filename(self):
+    def test_extract_titles_keeps_full_japanese_title(self):
         outline = (
             "**論文仮題（和文）**: 主題：副題です\n"
             "**論文仮題（英文）**: Main: Subtitle\n"
         )
-        ja_short, ja_full, en = extract_titles(outline)
-        self.assertEqual(ja_short, "主題")
+        ja_full, en = extract_titles(outline)
         self.assertEqual(ja_full, "主題：副題です")
         self.assertEqual(en, "Main: Subtitle")
         self.assertEqual(title_to_filename(ja_full), "主題：副題です.md")
+
+    def test_split_title_and_title_block_separate_subtitle(self):
+        self.assertEqual(split_title("主題：副題です"), ("主題", "副題です"))
+        self.assertEqual(split_title("Main: Subtitle"), ("Main", "Subtitle"))
+        self.assertEqual(split_title("副題なし"), ("副題なし", None))
+        block = format_title_block("主題：副題です", "Main: Subtitle")
+        self.assertIn("<h1>主題</h1>", block)
+        self.assertIn('class="paper-subtitle">副題です</p>', block)
+        self.assertIn('class="paper-title-en">Main</p>', block)
+        self.assertIn('class="paper-subtitle-en">Subtitle</p>', block)
+        self.assertNotIn("# 主題：副題です", block)
 
     def test_extract_biblio_lines_optional(self):
         self.assertEqual(extract_biblio_lines("**論文仮題（和文）**: 題\n"), [])

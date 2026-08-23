@@ -64,7 +64,7 @@ docs/
 → [`claim-evidence-gate`](../claim-evidence-gate/SKILL.md) で全主張のエビデンス強度を監査し、[`citation-traceability-audit`](../citation-traceability-audit/SKILL.md) で引用の1対1対応を確認する。
 
 ### Phase 6: 提出・公開
-→ [`submission-venue-advisor`](../submission-venue-advisor/SKILL.md) で分野・言語に適した提出先を選定し、投稿手順に従う。
+→ [`submission-venue-advisor`](../submission-venue-advisor/SKILL.md) で分野・言語に適した提出先を選定し、公開フォームのメタデータをフィールド単位で草案してから投稿手順に従う。
 
 ## 初心者の典型的失敗と防止策
 

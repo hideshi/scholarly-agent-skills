@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`submission-venue-advisor` (ja/en) v1.1.0**: after venue selection, draft per-field deposit metadata (title, additional titles, creators, abstract, keywords, license, related identifiers, etc.) using Zenodo Describe records as the field inventory, written in generic names for other repositories. Output: `docs/design/deposit-metadata.md`.
 - **Local pre-push CI gate** (`.githooks/pre-push`, `scripts/setup_git_hooks.py`): once per clone, `python3 scripts/setup_git_hooks.py` sets `core.hooksPath` so `git push` runs the same `run_tests.py` + `check_skill_quality.py` checks as GitHub Actions. Bypass with `git push --no-verify`.
 
 ### Fixed

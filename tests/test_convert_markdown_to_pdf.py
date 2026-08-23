@@ -20,6 +20,10 @@ class TestConvertMarkdownToPdf(unittest.TestCase):
         self.assertIn("@page", ACADEMIC_CSS)
         self.assertIn("A4", ACADEMIC_CSS)
         self.assertIn("Times New Roman", ACADEMIC_CSS)
+        self.assertIn("max-width: 100%", ACADEMIC_CSS)
+        self.assertRegex(ACADEMIC_CSS, r"img\s*\{[^}]*max-width:\s*100%")
+        self.assertIn(".paper-title-block", ACADEMIC_CSS)
+        self.assertIn(".paper-subtitle", ACADEMIC_CSS)
 
     def test_render_markdown_body_converts_headers(self):
         md_sample = "# Heading 1\n\nSome paragraph text."

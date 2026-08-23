@@ -27,7 +27,7 @@ Tool-agnostic AI Agent Skills and Rules applying software engineering discipline
 | [`reviewer-readability-check`](reviewer-readability-check/SKILL.md) | Readability Gate / Lint | Detect internal codes, timestamps, and version leaks in prose, and classify whether the text is at reviewer-readable vocabulary level |
 | [`terminology-consistency`](terminology-consistency/SKILL.md) | Terminology Lint / Ubiquitous Language | Mechanically detect terminology drift and unglossed English, discover semantic drift via LLM review, and accumulate findings in variants.yml |
 | [`sensitive-expression-guard`](sensitive-expression-guard/SKILL.md) | Sensitivity Gate / Adversarial Reader | Screen absolute quantifiers, deficit-model vocabulary, author-misidentification co-occurrence, and abstract register policy; simulate a careless adversarial reader and accumulate decisions in sensitive-expressions.yml (critical for self-referential DSR) |
-| [`submission-venue-advisor`](submission-venue-advisor/SKILL.md) | Deployment / Release | Recommend the optimal submission venue (preprint server / repository) by field, language, and publication goal |
+| [`submission-venue-advisor`](submission-venue-advisor/SKILL.md) | Deployment / Release | Recommend a venue and draft field-level deposit metadata for the publication form |
 | [`design-science-research`](design-science-research/SKILL.md) | DSR / Process Evidence | Support DSR paper structuring, existence proof vs causal claim distinction, and process evidence management |
 | [`friction-driven-skill-improvement`](friction-driven-skill-improvement/SKILL.md) | Telemetry / Retrospective | Capture friction signals during writing sessions as one-line logs and draft skill improvement proposals at session end |
 | [`prose-style-guide`](prose-style-guide/SKILL.md) | Style Guide / Writing Rules | Before and during chapter writing, autonomously maintain a readable academic style for reviewers and general readers |
@@ -100,5 +100,5 @@ graph TD
 - 🔴 `reviewer-readability-check` — Reviewer-readability gate skill (mandatory on chapter completion and manuscript build)
 - 🔴 `terminology-consistency` — Terminology consistency gate skill (mechanical layer mandatory on chapter completion and build; semantic drift discovered via LLM review and accumulated)
 - 🔴 `sensitive-expression-guard` — Sensitive-expression gate skill (mechanical layer mandatory on chapter completion and build; banned regressions are FAIL; adversarial-reader review and yml accumulation)
-- 🔵 `submission-venue-advisor` — Terminal publication skill (invoked after all quality gates pass)
+- 🔵 `submission-venue-advisor` — Terminal publication skill (invoked after all quality gates pass; drafts deposit metadata per field)
 

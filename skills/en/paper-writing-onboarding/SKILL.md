@@ -1,6 +1,6 @@
 ---
 name: paper-writing-onboarding
-version: 1.2.0
+version: 1.3.0
 description: Use when writing an academic paper for the first time or starting a new research project, to get guided through repository structure, initial setup, the phase-based writing workflow, and core scholarly conventions such as citation practice and research ethics
 ---
 
@@ -31,6 +31,8 @@ docs/
 ├── literature/  # Literature artifacts (matrix, gap report, paper notes)
 └── data/        # Primary data (statistics, survey datasets)
 ```
+
+5. **Commit cadence decided (v1.3.0)**: At project start, agree with the author on a minimum commit frequency/timing for artifacts, and record it in the research plan or an operations design doc. Recommended minimum: "per chapter, when the human check completes." Uncommitted artifacts can be lost to editor accidents or sync failures, so deciding cadence upfront is a risk control. The agent still never commits on its own at the agreed times — commits run only on the author's explicit instruction (the no-auto-commit rule is unchanged)
 
 ## Phase-Based Writing Workflow
 

@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from assemble_manuscript import (  # noqa: E402
     extract_biblio_lines,
     extract_titles,
+    rewrite_chapter_image_paths,
     title_to_filename,
 )
 
@@ -219,6 +220,92 @@ class TestAssembleManuscriptNaming(unittest.TestCase):
             self.assertIn("- **バージョン**: v1.0.0", out)
             self.assertNotIn("# 付録", out)
             self.assertNotIn("Yin (2018)", out)
+
+
+class TestRewriteChapterImagePaths(unittest.TestCase):
+    def test_rewrites_chapter_relative_figures_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapters = root / "chapters"
+            manuscript = root / "manuscript"
+            figures = chapters / "figures"
+            figures.mkdir(parents=True)
+            manuscript.mkdir()
+            (figures / "fig1.png").write_bytes(b"png")
+
+            text = "![図1](figures/fig1.png)\n"
+            out = rewrite_chapter_image_paths(text, chapters, manuscript)
+            self.assertIn("](../chapters/figures/fig1.png)", out)
+            resolved = (manuscript / out.split("(")[1].split(")")[0]).resolve()
+            self.assertTrue(resolved.is_file())
+
+    def test_leaves_http_and_absolute_paths_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapters = root / "chapters"
+            manuscript = root / "manuscript"
+            chapters.mkdir()
+            manuscript.mkdir()
+            text = (
+                "![remote](https://example.com/a.png)\n"
+                "![abs](/tmp/abs.png)\n"
+            )
+            out = rewrite_chapter_image_paths(text, chapters, manuscript)
+            self.assertEqual(out, text)
+
+    def test_idempotent_when_already_manuscript_relative(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapters = root / "chapters"
+            manuscript = root / "manuscript"
+            figures = chapters / "figures"
+            figures.mkdir(parents=True)
+            manuscript.mkdir()
+            (figures / "fig1.png").write_bytes(b"png")
+
+            text = "![図1](../chapters/figures/fig1.png)\n"
+            out = rewrite_chapter_image_paths(text, chapters, manuscript)
+            self.assertIn("](../chapters/figures/fig1.png)", out)
+
+
+class TestAssembleManuscriptWithImages(unittest.TestCase):
+    def test_assembly_rewrites_image_paths_in_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paper = root / "docs" / "answerability-boundary"
+            chapters = paper / "chapters"
+            figures = chapters / "figures"
+            (paper / "design" / "sot").mkdir(parents=True)
+            figures.mkdir(parents=True)
+            (paper / "manuscript").mkdir(parents=True)
+            (figures / "fig1.png").write_bytes(b"png")
+
+            (paper / "design" / "sot" / "paper-outline.md").write_text(
+                "**論文仮題（和文）**: 正式タイトル例：副題\n"
+                "**論文仮題（英文）**: Official Title Example\n\n"
+                "## 1. アブストラクト\n\n"
+                "要約本文。\n\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            (paper / "chapters" / "chapter1-introduction.md").write_text(
+                "# 序論\n\n![図1](figures/fig1.png)\n",
+                encoding="utf-8",
+            )
+            (paper / "chapters" / "references.md").write_text(
+                "## 参考文献\n\n- Example (2026).\n",
+                encoding="utf-8",
+            )
+
+            from assemble_manuscript import main
+
+            rc = main(["answerability-boundary", "--repo-root", str(root), "--force"])
+            self.assertEqual(rc, 0)
+            out = (paper / "manuscript" / "正式タイトル例：副題.md").read_text(
+                encoding="utf-8"
+            )
+            self.assertIn("](../chapters/figures/fig1.png)", out)
+            self.assertNotIn("](figures/fig1.png)", out)
 
 
 if __name__ == "__main__":

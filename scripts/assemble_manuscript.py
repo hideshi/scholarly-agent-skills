@@ -16,6 +16,7 @@ docs/ directory key, not as the deliverable basename.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -107,6 +108,57 @@ def strip_chapter_references(text: str) -> str:
     return text.rstrip() + "\n"
 
 
+_MARKDOWN_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
+
+
+def _split_markdown_link_target(target: str) -> tuple[str, str | None]:
+    """Split ``url`` and optional ``"title"`` from a Markdown link target."""
+    target = target.strip()
+    match = re.match(r'^(\S+)(?:\s+"([^"]*)")?$', target)
+    if match:
+        return match.group(1), match.group(2)
+    return target, None
+
+
+def _is_external_or_absolute(url: str) -> bool:
+    """True when the URL must not be rewritten (http(s), data, absolute path, …)."""
+    lowered = url.lower()
+    if lowered.startswith(("http://", "https://", "data:", "mailto:", "ftp://", "//")):
+        return True
+    if url.startswith("#"):
+        return True
+    if url.startswith("/"):
+        return True
+    if re.match(r"^[A-Za-z]:[/\\]", url) or url.startswith("\\\\"):
+        return True
+    return False
+
+
+def rewrite_chapter_image_paths(
+    text: str,
+    chapters_dir: Path,
+    manuscript_dir: Path,
+) -> str:
+    """Rewrite chapter-relative Markdown image paths for manuscript/ output."""
+    chapters_dir = chapters_dir.resolve()
+    manuscript_dir = manuscript_dir.resolve()
+
+    def _replacer(match: re.Match[str]) -> str:
+        alt = match.group(1)
+        url, title = _split_markdown_link_target(match.group(2))
+        if _is_external_or_absolute(url):
+            return match.group(0)
+        resolved = (chapters_dir / url).resolve()
+        try:
+            new_url = resolved.relative_to(manuscript_dir).as_posix()
+        except ValueError:
+            new_url = Path(os.path.relpath(resolved, manuscript_dir)).as_posix()
+        suffix = f' "{title}"' if title else ""
+        return f"![{alt}]({new_url}{suffix})"
+
+    return _MARKDOWN_IMAGE_RE.sub(_replacer, text)
+
+
 def discover_chapter_files(chapters_dir: Path) -> list[Path]:
     """Return chapter*.md paths sorted by the leading chapter number."""
     files = [p for p in chapters_dir.glob("chapter*.md") if p.is_file()]
@@ -164,8 +216,11 @@ def assemble(paper_id: str, repo_root: Path) -> tuple[str, str]:
     )
 
     chapters_dir = base / "chapters"
+    manuscript_dir = base / "manuscript"
     for path in discover_chapter_files(chapters_dir):
-        body = strip_chapter_references(path.read_text(encoding="utf-8"))
+        body = path.read_text(encoding="utf-8")
+        body = rewrite_chapter_image_paths(body, chapters_dir, manuscript_dir)
+        body = strip_chapter_references(body)
         parts.append(body)
         if not body.endswith("\n"):
             parts.append("")
@@ -177,7 +232,6 @@ def assemble(paper_id: str, repo_root: Path) -> tuple[str, str]:
     parts.append(refs_path.read_text(encoding="utf-8").rstrip())
     parts.append("")
 
-    manuscript_dir = base / "manuscript"
     appendices = discover_appendix_files(manuscript_dir)
     if appendices:
         parts.extend(["---", "", "# 付録", ""])

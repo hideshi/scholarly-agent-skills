@@ -1,6 +1,6 @@
 ---
 name: prose-style-guide
-version: 1.0.0
+version: 1.1.0
 description: Before and during chapter writing, autonomously maintain a readable academic style for reviewers and general readers. Prevents exposure of internal identifiers, ensures first-use definitions of technical terms, keeps sentences concise, and applies other writing principles proactively
 ---
 
@@ -20,7 +20,7 @@ This skill provides principles for AI to autonomously maintain readable academic
 
 ## Principles
 
-- **Readers do not know internal identifiers**: Do not expose design memo IDs such as `D2`, `T-4`, `CA-10` in the manuscript. Replace with language readers can understand
+- **Readers do not know internal identifiers**: Do not expose design-memo IDs (`D2`, `T-4`, `CA-10`) or research-program numbers (`種①`, `seed 4`) in the manuscript. Replace with language readers can understand
 - **Define technical terms at first use**: Make the text understandable even to readers unfamiliar with the field
 - **Keep sentences short**: Place subjects and predicates close together; avoid chains of modifying clauses
 - **Avoid chains of abstract nouns**: Write with concrete verbs and nouns
@@ -33,11 +33,15 @@ This skill provides principles for AI to autonomously maintain readable academic
 
 **Bad example**:
 > However, D2 is a secondary review, and this paper does not rely on it as a sole foundation.
+>
+> Timing of removal is deferred to seed 4.
 
 **Good example**:
 > However, the source referenced here is a secondary review, and this paper does not rely on it as a sole foundation.
+>
+> When to remove the scaffold is outside the scope of this paper.
 
-**Targets**: Literature IDs (A1–F6), task IDs (T-1 to T-6), counter-argument IDs (CA-1 to CA-13), and other design memo symbols
+**Targets**: Literature IDs (A1–F6), task IDs (T-1 to T-6), counter-argument IDs (CA-1 to CA-13), research-program seed numbers (種①, 種④, seed 1, etc.), program-map component numbers, and other design-memo or research-program identifiers. Do not treat them as ordinary nouns. Do not introduce them with a definition in the manuscript; remove them from prose.
 
 ### 2. Defining Technical Terms at First Use
 

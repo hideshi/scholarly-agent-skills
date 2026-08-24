@@ -1,6 +1,6 @@
 ---
 name: scholarly-concept-modeling
-version: 1.2.0
+version: 1.3.0
 description: Use during paper design or novel concept definition to build a domain model dictionary (DDD Ubiquitous Language) and prevent terminological confusion
 ---
 
@@ -13,6 +13,7 @@ Apply Domain-Driven Design (DDD) principles—specifically Ubiquitous Language a
 - When creating a thesis outline or chapter structure
 - When introducing a new major concept or analytical framework
 - When a reviewer notes terminological ambiguity
+- When drafting or revising a chapter (warrant-check for definitional claims)
 
 ## Workflow
 
@@ -54,6 +55,13 @@ During drafting and review, the AI Agent verifies `docs/<paper-id>/design/domain
 1. Defined concepts are not used with meanings that conflict with their definitions.
 2. Near-synonyms are not unconsciously substituted for defined terms.
 3. The agent reflects the user's recent statements back ("You're using this term to mean X, correct?") and checks for discrepancies with the definition (S2: Metacognitive Mirroring).
+4. **Warrant check for definitional claims (v1.3.0)**: when the prose states a definitional decision ("this paper defines X as…", "Y is not part of the definition"), the reason attached in the same paragraph must match the concept entry (definition, disambiguation, relaxation record). Do not attach a nearby citation or scope-limit as if it were the warrant for the definitional change. Keep the citation's introduction and the definitional decision in separate sentences.
+
+Immediately before writing a definitional sentence:
+1. Re-read the relevant concept entry
+2. Match the definitional sentence to the entry's definition
+3. Match the reason sentence to the entry's warrant (including any relaxation record)
+4. If a nearby citation is a different point (scope, a three-part core, etc.), keep it independent — do not glue it to the definitional decision
 
 ## Cognitive Scaffolding
 All interactions in this skill must follow the [Cognitive Scaffolding Rule](../../../rules/en/cognitive-scaffolding-rule.md) (S1–S4). Concept definition dialogues are particularly prone to thought divergence, so S2 (Metacognitive Mirroring) takes priority.

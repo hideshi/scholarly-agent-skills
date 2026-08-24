@@ -1,13 +1,13 @@
 ---
 name: reviewer-readability-check
-version: 1.1.0
+version: 1.2.0
 description: When a chapter draft is completed/revised or before manuscript build, verify with check_reviewer_readability.py that the prose is at reviewer-readable vocabulary level (internal codes, timestamps, version numbers removed from prose) and that section numbering is consistent (branch suffixes, gaps, duplicates, dangling references), and classify findings as must-fix / needs-review / acceptable with a recorded rationale
 ---
 
 # Reviewer-Readability Check Skill
 
 ## Purpose
-Manuscript prose (`docs/<paper-id>/chapters/`) is the reviewer-facing academic layer. Internal symbols (`PROP-*`, `SCAF-FAIL`, `RQ-*`, `PH-*`, sentence-subject `NC-xx`) and careless exposure of JST timestamps or protocol version numbers impede comprehension. Section-number anomalies left over from drafting — branch suffixes (`3.2b`), gaps, duplicates, and dangling `§` cross-references — are editing traces that must not survive into the final build. This skill maps `scripts/check_reviewer_readability.py` output to known patterns, classifies each finding as must-fix / needs-review / acceptable, and presents a rationale-backed summary to the author. The goal is to remove dependence on manual read-throughs for readability assurance.
+Manuscript prose (`docs/<paper-id>/chapters/`) is the reviewer-facing academic layer. Internal symbols (`PROP-*`, `SCAF-FAIL`, `RQ-*`, `PH-*`, sentence-subject `NC-xx`, research-program `種①` / `seed 4`) and careless exposure of JST timestamps or protocol version numbers impede comprehension. Section-number anomalies left over from drafting — branch suffixes (`3.2b`), gaps, duplicates, and dangling `§` cross-references — are editing traces that must not survive into the final build. This skill maps `scripts/check_reviewer_readability.py` output to known patterns, classifies each finding as must-fix / needs-review / acceptable, and presents a rationale-backed summary to the author. The goal is to remove dependence on manual read-throughs for readability assurance.
 
 ## When to Use
 - When a chapter draft is completed or revised (mandated by `rules/en/reviewer-readability-rule.md`)
@@ -45,6 +45,7 @@ If PASS with zero findings, report and stop. Otherwise proceed to Step 2.
 | `WARN/jst` (timestamp in prose) | needs-review | Consolidate into the audit index table by default; acceptable only for author-approved subject mentions |
 | `WARN/version` (`v2.x` in prose) | needs-review | Acceptable where the protocol spec itself is the topic; otherwise use "after the protocol revision" etc. |
 | `WARN/jargon` (`grounding`, `ingestion`, `stub`, ...) | needs-review | Parenthesized glosses of defined terms are acceptable; otherwise translate |
+| `WARN/program-id` (`種①`, `seed 4`, etc.) | needs-review | Research-program internal numbers. Replace with reader-facing language by default; parenthesized gloss is acceptable |
 | `WARN/density` (3+ codes in one line) | needs-review | Split the paragraph or translate to plain description |
 | `FAIL/secnum-branch` (branch suffix like `3.2b`) | must-fix | Insertion trace from drafting. Renumber to a plain sequence and update all in-text references |
 | `FAIL/secnum-dup` (duplicate section number) | must-fix | Renumber the headings |

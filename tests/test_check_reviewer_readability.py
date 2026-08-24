@@ -60,11 +60,18 @@ class TestProseScanning(unittest.TestCase):
         findings = self.scan("v2.4.0 以降、プロトコルが変更された。\n")
         self.assertTrue(any(f.severity == "WARN" and f.kind == "version" for f in findings))
 
-    def test_jargon_bare_is_warn_but_gloss_exempt(self):
-        bare = self.scan("引用の grounding を検査する。\n")
-        self.assertTrue(any(f.kind == "jargon" for f in bare))
-        glossed = self.scan("文献実体化（grounding）を検査する。\n")
-        self.assertFalse(any(f.kind == "jargon" for f in glossed))
+    def test_program_seed_id_is_warn_but_parenthetical_gloss_exempt(self):
+        bare = self.scan("時期の設計は、種④に送る。\n")
+        self.assertTrue(any(f.severity == "WARN" and f.kind == "program-id" for f in bare))
+        self.assertFalse(any(f.severity == "FAIL" for f in bare))
+        english = self.scan("Timing is deferred to seed 4.\n")
+        self.assertTrue(any(f.kind == "program-id" and "seed 4" in f.match for f in english))
+        glossed = self.scan("いつ外すかの時期は、後続の研究（種④）に送る。\n")
+        self.assertFalse(any(f.kind == "program-id" for f in glossed))
+
+    def test_shu_without_number_is_not_program_id(self):
+        findings = self.scan("種子の比喩ではなく、種類の話である。\n")
+        self.assertFalse(any(f.kind == "program-id" for f in findings))
 
     def test_density_warn(self):
         findings = self.scan("主語として PROP-ADOPT PROP-REJECT PROP-INIT を並べる。\n")

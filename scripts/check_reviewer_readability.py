@@ -43,6 +43,8 @@ NC_PATTERN = re.compile(r"\bNC-\d+\b")
 JST_PATTERN = re.compile(r"\b\d{1,2}:\d{2}\s*JST\b")
 VERSION_PATTERN = re.compile(r"\bv\d+\.\d+\.\d+\b")
 JARGON_PATTERN = re.compile(r"\b(?:grounding|ingestion|stub)\b", re.IGNORECASE)
+# Research-program seed numbers look like Japanese prose; WARN (not FAIL).
+PROGRAM_ID_PATTERN = re.compile(r"(?:種[①-⑳0-9]+|\b[Ss]eed[\s-]*[①-⑳0-9]+)")
 
 # Section-number integrity (校閲期の編集痕検出):
 #   branch   — letter-suffixed numbers (3.2b) are insertion traces from drafting
@@ -65,6 +67,7 @@ HINTS = {
     "jst": "時刻が本文に出ています。監査索引用の表への集約を検討してください（主題言及なら要著者承認）",
     "version": "バージョン番号が本文に出ています。プロトコル仕様そのものが主題か確認してください",
     "jargon": "内部工程語の可能性があります。日本語化または括弧内 gloss を検討してください",
+    "program-id": "研究プログラムの内部番号（種①、seed 4 等）が本文に出ています。読者向けの言い方に置き換えるか、括弧内 gloss にしてください",
     "density": "1行に内部コードが密集しています。段落の分割・日本語化を検討してください",
     "secnum-branch": "枝番（3.2b 等）は執筆過程の編集痕です。最終版では連番にリナンバリングし、本文中の参照も一括更新してください",
     "secnum-gap": "節番号に欠番があります。意図的な欠番か確認してください",
@@ -162,6 +165,8 @@ def scan_file(file_path: Path, known_sections: set | None = None) -> List[Findin
         jargon_line = _PAREN_SPAN.sub(" ", line)
         for m in JARGON_PATTERN.findall(jargon_line):
             findings.append(Finding(file_path, line_no, "WARN", "jargon", m, snippet))
+        for m in PROGRAM_ID_PATTERN.findall(jargon_line):
+            findings.append(Finding(file_path, line_no, "WARN", "program-id", m, snippet))
 
         heading = SECNUM_HEADING.match(line.strip())
         if heading:

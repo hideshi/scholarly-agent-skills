@@ -18,6 +18,7 @@
 | [`pdf-paper-ingestion`](pdf-paper-ingestion/SKILL.md) | File Parser / Asset Extraction | PDF論文をMarkdownへ変換し、埋め込まれた画像・図版を自動切出・保存して埋め込む |
 | [`academic-paper-translation`](academic-paper-translation/SKILL.md) | Globalization / i18n | 設定ファイルの自国語に基づき外国語論文を対照翻訳・用語対照表（Glossary）付きで構造化変換する |
 | [`literature-search`](literature-search/SKILL.md) | External API / Multi-Provider | 設定ファイルに基づき OpenAlex, arXiv, Crossref, Semantic Scholar 等から多角的に論文を検索・マトリクス反映する |
+| [`author-publication-versions`](author-publication-versions/SKILL.md) | Release Ledger / Version Pinning | 自著（Zenodo）の版系譜を取得し、リポジトリ横断の現行 DOI 台帳へ記録する |
 | [`diachronic-claim-typing`](diachronic-claim-typing/SKILL.md) | Type System / Stratigraphy | 通時的論文で主張を型付けし、断面選定と伝播・連続・新規性の過大接続を監査する |
 | [`source-criticism-gate`](source-criticism-gate/SKILL.md) | Input Validation / Sanity Gate | 情報源の信頼度（Tier 1〜3）を評価し、不確かなWebサイトやSNSからの引用を遮断する |
 | [`citation-traceability-audit`](citation-traceability-audit/SKILL.md) | Traceability / Static Analysis | 本文中の全主張・記述が出典（脚注・参考文献）と1対1で対応しているか監査する |
@@ -46,6 +47,8 @@ graph TD
     RP -.->|通時的なら| DCT[diachronic-claim-typing]
     DCT --> A
     A[literature-search] --> SC[source-criticism-gate]
+    APV[author-publication-versions] -.->|自著 DOI 確定| A
+    APV -.->|関連識別子の現行 DOI| L
     SC --> B[pdf-paper-ingestion]
     B --> C[academic-paper-translation]
     SC --> E[literature-gap-analysis]
@@ -101,4 +104,5 @@ graph TD
 - 🔴 `terminology-consistency` — 用語一貫性のゲートスキル（章完成時・原稿ビルド時に機械層が強制発動、意味的揺れは LLM レビューで発見・蓄積）
 - 🔴 `sensitive-expression-guard` — センシティブ表現のゲートスキル（章完成時・原稿ビルド時に機械層が強制発動、banned 再出現は FAIL。敵対的読者レビューと yml 蓄積で運用）
 - 🔵 `submission-venue-advisor` — 提出・公開の終端スキル（全検証通過後に発動。公開メタデータはフィールド単位で草案）
+- ⚪ `author-publication-versions` — 自著 Zenodo 版台帳（引用・関連識別子の現行 DOI 確定時に発動）
 

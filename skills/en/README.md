@@ -18,6 +18,7 @@ Tool-agnostic AI Agent Skills and Rules applying software engineering discipline
 | [`pdf-paper-ingestion`](pdf-paper-ingestion/SKILL.md) | File Parser / Asset Extraction | Convert PDF papers to Markdown and extract embedded figures/images natively without external tools |
 | [`academic-paper-translation`](academic-paper-translation/SKILL.md) | Globalization / i18n | Translate foreign papers into user's native language with parallel text and bilingual glossaries |
 | [`literature-search`](literature-search/SKILL.md) | External API / Multi-Provider | Search papers across OpenAlex, arXiv, Crossref, and Semantic Scholar via JSON configuration |
+| [`author-publication-versions`](author-publication-versions/SKILL.md) | Release Ledger / Version Pinning | Fetch Zenodo version lineages for the author's own works and record a cross-repository current-DOI ledger |
 | [`diachronic-claim-typing`](diachronic-claim-typing/SKILL.md) | Type System / Stratigraphy | Type diachronic claims and audit period-section selection, transmission, continuity, and novelty over-claims |
 | [`source-criticism-gate`](source-criticism-gate/SKILL.md) | Input Validation / Sanity Gate | Audit source trustworthiness (Tier 1-3) and block unverified websites, blogs, or social media |
 | [`citation-traceability-audit`](citation-traceability-audit/SKILL.md) | Traceability / Static Analysis | Audit 1-to-1 matching between body text claims, footnotes, and bibliography references |
@@ -46,6 +47,8 @@ graph TD
     RP -.->|if diachronic| DCT[diachronic-claim-typing]
     DCT --> A
     A[literature-search] --> SC[source-criticism-gate]
+    APV[author-publication-versions] -.->|lock own-work DOI| A
+    APV -.->|current DOI for related ids| L
     SC --> B[pdf-paper-ingestion]
     B --> C[academic-paper-translation]
     SC --> E[literature-gap-analysis]
@@ -101,4 +104,5 @@ graph TD
 - 🔴 `terminology-consistency` — Terminology consistency gate skill (mechanical layer mandatory on chapter completion and build; semantic drift discovered via LLM review and accumulated)
 - 🔴 `sensitive-expression-guard` — Sensitive-expression gate skill (mechanical layer mandatory on chapter completion and build; banned regressions are FAIL; adversarial-reader review and yml accumulation)
 - 🔵 `submission-venue-advisor` — Terminal publication skill (invoked after all quality gates pass; drafts deposit metadata per field)
+- ⚪ `author-publication-versions` — Own-work Zenodo version ledger (invoked when locking cite / related-identifier DOIs)
 

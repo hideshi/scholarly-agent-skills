@@ -1,0 +1,25 @@
+{
+  "default_output": "docs/literature/author-publication-versions.md",
+  "works": [
+    {
+      "label": "2026a-cognitive-scaffolding",
+      "zenodo": "10.5281/zenodo.21987487",
+      "note": "AIによる認知スキャフォールディング（Zenodo）。引用は現行版 DOI。"
+    },
+    {
+      "label": "2026b-jiatama-supremacism",
+      "zenodo": "10.5281/zenodo.22054034",
+      "note": "地頭至上主義の系譜（Zenodo）。"
+    },
+    {
+      "label": "2026c-answerability-boundary",
+      "zenodo": "10.5281/zenodo.22065716",
+      "note": "答え責任と外部化の線引き（Zenodo）。"
+    },
+    {
+      "label": "philippines-poverty",
+      "zenodo": "10.5281/zenodo.21951432",
+      "note": "フィリピン持続的貧困（Zenodo）。"
+    }
+  ]
+}

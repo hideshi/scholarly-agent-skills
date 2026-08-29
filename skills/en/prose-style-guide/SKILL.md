@@ -1,7 +1,7 @@
 ---
 name: prose-style-guide
-version: 1.1.0
-description: Before and during chapter writing, autonomously maintain a readable academic style for reviewers and general readers. Prevents exposure of internal identifiers, ensures first-use definitions of technical terms, keeps sentences concise, and applies other writing principles proactively
+version: 1.2.0
+description: Before and during chapter writing, help readers defined in the research plan—or non-specialist university-educated general readers and practitioners—follow the argument while preserving the rigor required for specialist review
 ---
 
 # Prose Style Guide Skill
@@ -10,7 +10,9 @@ description: Before and during chapter writing, autonomously maintain a readable
 
 This skill provides principles for AI to autonomously maintain readable academic prose when writing manuscript chapters (`docs/<paper-id>/chapters/`). Unlike post-hoc checks (`reviewer-readability-check`), this skill activates before and during writing to prevent problems from occurring.
 
-**Target readers**: Both reviewers (specialists) and general readers (those unfamiliar with academic papers).
+**Reader level**: If the research plan defines the intended readers, prioritize that definition. Next, follow the expectations of the target venue. If neither specifies readers, assume readers with general university-level reading ability but no specialist education in the paper's field. For papers that address practical application, include practitioners in this audience. Do not assume that practitioners know the field's theories or research methods.
+
+Explain technical terms and research methods in plain language when needed so non-specialists can follow the argument and its practical implications. At the same time, retain evidence, citations, methods, and qualifications required for specialist review.
 
 ## Trigger Timings
 
@@ -21,6 +23,7 @@ This skill provides principles for AI to autonomously maintain readable academic
 ## Principles
 
 - **Readers do not know internal identifiers**: Do not expose design-memo IDs (`D2`, `T-4`, `CA-10`) or research-program numbers (`種①`, `seed 4`) in the manuscript. Replace with language readers can understand
+- **Match explanations to non-specialists while retaining reviewable grounds**: Simplify wording and explanatory order, not qualifications, falsifiability, sources, or methodological conditions. Add the explanation needed to reach specialist content rather than simplifying the content itself
 - **Define technical terms at first use**: Make the text understandable even to readers unfamiliar with the field
 - **Keep sentences short**: Place subjects and predicates close together; avoid chains of modifying clauses
 - **Avoid chains of abstract nouns**: Write with concrete verbs and nouns
@@ -93,6 +96,15 @@ This skill provides principles for AI to autonomously maintain readable academic
 
 **Targets**: Paragraphs beginning with "What X shows is..." (delays the subject)
 
+### 7. Matching the Reader Level
+
+- Are technical terms explained at first use in language understandable to readers outside the field?
+- Is the reason for moving from one statement to the next conclusion explicit?
+- When the paper addresses practical application, does it show how theoretical concepts connect to practical judgments or actions?
+- Has any qualification, counterargument, evidence, or methodological caution been dropped merely to make the prose easier?
+
+Do not decide readability solely by a fixed readability score or sentence length. Prioritize whether readers receive the necessary premises and can trace the argument.
+
 ## Procedure
 
 ```text
@@ -101,7 +113,12 @@ This skill provides principles for AI to autonomously maintain readable academic
 
 ### Step 1: Confirm Principles Before Writing
 
-Before starting to write a chapter, review the Style Checklist in this skill.
+Before starting to write a chapter:
+
+1. Check `research-plan.md`, venue notes, and the paper overview for the primary readers and whether practical application is in scope
+2. If no reader level is specified, use this skill's default reader level
+3. State in one sentence what specialist knowledge may be assumed of the reader
+4. Review the Style Checklist and identify technical terms introduced in the chapter and places where practical meaning needs explanation
 
 ### Step 2: Reference as Needed During Writing
 

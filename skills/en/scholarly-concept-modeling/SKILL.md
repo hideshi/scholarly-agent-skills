@@ -1,6 +1,6 @@
 ---
 name: scholarly-concept-modeling
-version: 1.3.0
+version: 1.4.0
 description: Use during paper design or novel concept definition to build a domain model dictionary (DDD Ubiquitous Language) and prevent terminological confusion
 ---
 
@@ -56,6 +56,7 @@ During drafting and review, the AI Agent verifies `docs/<paper-id>/design/domain
 2. Near-synonyms are not unconsciously substituted for defined terms.
 3. The agent reflects the user's recent statements back ("You're using this term to mean X, correct?") and checks for discrepancies with the definition (S2: Metacognitive Mirroring).
 4. **Warrant check for definitional claims (v1.3.0)**: when the prose states a definitional decision ("this paper defines X as…", "Y is not part of the definition"), the reason attached in the same paragraph must match the concept entry (definition, disambiguation, relaxation record). Do not attach a nearby citation or scope-limit as if it were the warrant for the definitional change. Keep the citation's introduction and the definitional decision in separate sentences.
+5. **Same-surface-word collision (v1.4.0)**: when two or more concept entries share the same core word, record a distinct manuscript wording under each entry's disambiguation. Do not reuse one entry's metaphor for the other without that record.
 
 Immediately before writing a definitional sentence:
 1. Re-read the relevant concept entry

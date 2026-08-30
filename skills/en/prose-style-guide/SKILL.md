@@ -1,6 +1,6 @@
 ---
 name: prose-style-guide
-version: 1.2.0
+version: 1.3.0
 description: Before and during chapter writing, help readers defined in the research plan—or non-specialist university-educated general readers and practitioners—follow the argument while preserving the rigor required for specialist review
 ---
 
@@ -105,6 +105,18 @@ Explain technical terms and research methods in plain language when needed so no
 
 Do not decide readability solely by a fixed readability score or sentence length. Prioritize whether readers receive the necessary premises and can trace the argument.
 
+### 8. Metaphors Readable in Their Source Domain
+
+Do not use a word that readers can understand entirely in the metaphor's source domain (accounting, exchange, medicine, machinery, and the like) unless the paper actually argues in that domain. Replace it with observable wording: what can happen, what to check, how much work is required.
+
+**Bad example**:
+> Leaving the frame in place incurs a cost: the frame may answer on the user's behalf. If you choose to keep it, that cost is the price you must accept first.
+
+**Good example**:
+> If the frame remains, it may answer on the user's behalf. If you choose to keep it, acknowledge these outcomes in advance.
+
+**Targets**: cost, price, trade-off, debt, side effect, diagnosis, breakdown, and their equivalents. Terms defined as field-specific technical vocabulary, and used for that field, are out of scope.
+
 ## Procedure
 
 ```text
@@ -119,6 +131,7 @@ Before starting to write a chapter:
 2. If no reader level is specified, use this skill's default reader level
 3. State in one sentence what specialist knowledge may be assumed of the reader
 4. Review the Style Checklist and identify technical terms introduced in the chapter and places where practical meaning needs explanation
+5. Check `domain-concepts.md` for the same surface word appearing in two or more concept entries. If it does, use distinct, observable wording in the manuscript. If a judgment label is kept (for example, operating effort as a stop reason), do not reuse it for a different concept such as the downsides of leaving a scaffold in place
 
 ### Step 2: Reference as Needed During Writing
 
